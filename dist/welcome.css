@@ -1,0 +1,50 @@
+.simpleCard{background:linear-gradient(110deg,#143d8aba,#0a2864f5 75%),url(medina.jpg) center/cover;color:white;padding:22px;border-radius:24px;margin-bottom:12px}
+.simpleCard h2{font-size:1.2em;margin:6px 0}
+.simpleCard>span:not(.tag){font-size:.92em;color:#ecf4ff}
+.simpleCard .tag{color:#113e8b;background:#d5eaff}
+main[data-page=dashboard] h1{overflow-wrap:anywhere}
+main[data-page=dashboard] .line small{font-size:.85em}
+.tour{--floor:#fff;--sky:#b4dbff;--softsky:#e8f4ff;min-height:100dvh;background:linear-gradient(var(--sky),var(--softsky) 44%,var(--floor) 65%);display:flex;flex-direction:column;overflow:hidden;padding:calc(14px + env(safe-area-inset-top)) 24px calc(22px + env(safe-area-inset-bottom));text-align:center}
+[data-theme=night] .tour{--sky:#1a4678;--softsky:#142f53;--floor:#0e1b30}
+.tourBar,.tourActions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none}
+.skip{font-size:1.1em;min-height:44px;padding:0 8px;font-weight:600}
+.tourArt{position:relative;flex:auto;min-height:clamp(202px,40dvh,460px);display:grid;place-items:center;margin:16px -24px 0;isolation:isolate}
+.tourArt:before,.tourArt:after{content:"";position:absolute;width:140%;height:48%;border:2px dashed #5288be55;border-radius:50%;transform:rotate(-23deg);z-index:-1}
+.tourArt:after{width:170%;height:62%;border:1px solid #689bcc35}
+.porthole{position:absolute;height:94%;max-width:75%;aspect-ratio:.77;border-radius:49% / 38%;padding:13px;background:linear-gradient(150deg,#fff,#b8cee7 58%,#fcfdff);box-shadow:inset 0 2px 4px #fff,0 16px 30px #16427a33,0 2px 3px #26487250;overflow:hidden}
+.porthole img{height:100%;width:100%;object-fit:cover;border-radius:inherit;display:block;border:5px solid #6988a8;animation:arrive .52s ease-out}
+.tourPlane{width:min(44%,202px);position:absolute;left:-1%;bottom:4%;animation:takeoff 1s ease-out both;filter:drop-shadow(0 10px 10px #082f6822)}
+.tourChip,.tourClock,.tourMap{background:#fffc;backdrop-filter:blur(14px);color:#113368;box-shadow:0 7px 23px #10366824;border:1px solid #fffe;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:16px;font-size:15px;font-weight:600;position:absolute;right:6%;bottom:10%;animation:arrive .55s ease both}
+.tourChip svg,.tourClock svg{color:#1754d7}
+.tourClock,.tourMap{right:auto;left:7%;bottom:auto;top:19%;font-size:21px}
+.tourMap{background:url(map.svg) center/340px 330px;width:110px;height:85px;border:4px solid white;justify-content:space-between;padding:7px}
+.tourMap b{border-radius:50%;display:grid;place-items:center;background:#1554dc;width:34px;height:34px;color:white;align-self:flex-start}
+.tourMap>svg{color:#ef6337;stroke-width:3;align-self:flex-end}
+.tourMap i{width:34px;position:absolute;left:33px;top:40px;transform:rotate(-35deg);border-top:2px dashed #144db6}
+.tourCopy{flex:0 0 auto;min-height:clamp(176px,26dvh,238px);animation:arrive .36s ease-out}
+.tourProgress{direction:rtl;display:flex;justify-content:center;margin:6px 0}
+.tourProgress button{min-width:34px;height:44px;display:grid;place-items:center}
+.tourProgress button:before{content:"";height:8px;width:8px;border-radius:10px;background:var(--p);opacity:.26}
+.tourProgress [aria-current=step]:before{width:29px;opacity:1}
+.tourCopy h1{font-size:clamp(26px,7.4vw,34px);margin:0 0 9px;outline:none}
+.tourCopy p{font-size:clamp(17px,4.6vw,21px);line-height:1.75;max-width:365px;margin:0 auto 18px;text-wrap:pretty}
+.big .tourCopy p{font-size:21px}
+.tourActions .btn,.big .tourActions .btn{margin:0;min-height:59px;font-size:19px;gap:13px;box-shadow:0 6px 14px #1449b822}
+.tourActions .round{width:56px;height:56px}
+.brandIntro{position:fixed;inset:0;margin:auto;max-width:510px;display:grid;place-items:center;background:linear-gradient(155deg,#127bf1,#1235ae);z-index:50;animation:depart .9s ease both}
+.brandIntro .logo{font-size:35px;flex-direction:column;gap:12px;animation:arrive .44s ease-out}
+.brandIntro .logo,html .brandIntro .logo svg{color:white}
+.brandIntro .logo svg{height:96px;width:96px}
+@keyframes takeoff{from{opacity:0;transform:translate(-38px,27px)}to{opacity:1;transform:none}}
+@keyframes arrive{from{opacity:.3;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes depart{0%,68%{opacity:1}100%{opacity:0;visibility:hidden}}
+@media(max-height:700px){
+ .tour{padding:8px 18px 14px}
+ .tourArt{min-height:clamp(162px,34dvh,232px);margin-top:4px}
+ .tourCopy{min-height:0}
+ .tourProgress{margin:2px 0}
+ .tourCopy h1{font-size:25px;margin-bottom:4px}
+ .tourCopy p{line-height:1.5}
+ .tourChip{font-size:13px;padding:7px 10px}
+ .tourClock,.tourMap{transform:scale(.84)}
+}

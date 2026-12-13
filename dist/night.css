@@ -1,0 +1,58 @@
+
+.logo svg{width:38px;height:38px;color:#1557df}
+#guide{position:fixed;left:max(calc(50% - 239px),14px);z-index:5;display:flex;direction:ltr;align-items:center;gap:10px;max-width:min(94vw,395px);pointer-events:none}
+#guide.right{left:auto;right:max(calc(50% - 239px),14px);flex-direction:row-reverse}
+#guide[hidden],.hint[hidden],body:has(dialog[open],aside[style*="block"]) #guide{display:none}
+.orb,.hint{pointer-events:auto;box-shadow:0 5px 20px #071d5033,0 1px 5px #09205719}
+.orb{flex:none;order:-1;display:grid;border-radius:50%;border:2px solid #fff;background:#1554df;touch-action:none;user-select:none;cursor:grab}
+.orb:active{cursor:grabbing}
+.orb svg{width:53px;height:53px}
+.pilotHead{animation:bob 3.7s ease-in-out infinite}
+.eyes{transform-origin:32px 35px;animation:wink 5.4s infinite}
+@keyframes bob{50%{transform:translateY(-2px) rotate(3deg);transform-origin:center}}
+@keyframes wink{0%,43%,47%,100%{transform:scaleY(1)}45%{transform:scaleY(.07)}}
+.hint{direction:ltr;display:flex;align-items:center;background:white;border-radius:18px 18px 18px 5px;max-width:min(254px,calc(100vw - 104px));opacity:0;transform:translateY(6px);transition:opacity .27s,transform .27s;border:1px solid var(--line)}
+.right .hint{border-radius:18px 18px 5px 18px}
+.hint.visible{opacity:1;transform:none;transition-duration:.6s}
+.hint:not(.visible){pointer-events:none}
+.invite{direction:rtl;font-weight:600;line-height:1.55;text-align:right;padding:10px 13px 10px 0;overflow-wrap:anywhere;max-height:26dvh;overflow:auto}
+.dismiss{width:36px;min-height:44px;align-self:stretch;color:var(--g);font:22px Arial;flex:none}
+body:has(#guide:not([hidden])) main section{padding-bottom:calc(176px + env(safe-area-inset-bottom))}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+html[data-theme=night]{color-scheme:dark}
+[data-theme=night] body{background:#060f20;color:#eff5ff;--p:#91bdff;--g:#b3c4e0;--line:#2b405e;--m:#1c355a;--r:#ff99a7;--base:#0e1b30;--card:#172a45;--blue:#245bd5}
+[data-theme=night] :is(main,dialog,header,nav,.dock,.composer,.chatShell,.demo,.hint,.tripface,.zoom,.marker,:where(.miniMap>*:not(.locator))){background:var(--base);border-color:var(--line)}
+[data-theme=night] main[data-page=home]{background:linear-gradient(#133664,#0e1b30 264px)}
+[data-theme=night] main[data-page=home] header{background:none}
+[data-theme=night] main[data-page=home] header .round{background:#ffffff15;border-color:#ffffff24}
+[data-theme=night] :is(.logo,.slogan h1,.by,.story p,.benefits,.chip:not(.active),.pillcard,.shortcuts .chip){color:#eff6ff}
+[data-theme=night] :is(.logo svg,.slogan b,nav button.active,.benefits h3 svg,.benefits .perk svg,.jump,.locator svg){color:var(--p)}
+[data-theme=night] :is(.when,.availability){color:var(--g)}
+[data-theme=night] :is(.flight,.tear,.jump){border-color:var(--line)}
+[data-theme=night] :is(.tripface,.search,.story,.benefits,.meetcard,.pillcard,.chip:not(.active),.theirs,.chatQuestions .line,.composer form,input,textarea,select){background:var(--card);border-color:var(--line)}
+[data-theme=night] :is(.search input,.composer textarea){background:none}
+[data-theme=night] ::placeholder{color:#afbed6}
+[data-theme=night] :is(.btn:not(.soft,.danger,.warn,.red,.dark),.chip.active,.search .round,.marker.active,.locator,nav button.active:before){background:var(--blue);color:white;border-color:var(--blue)}
+[data-theme=night] :is(.flight .round,.cover .round){background:#0b1d39e6;color:white}
+[data-theme=night] .liked svg{color:#ff7293;fill:#ff7293}
+[data-theme=night] .rate{background:#493716;color:#ffdf91}
+[data-theme=night] .star{color:#ffc354}
+[data-theme=night] .conversation{background:linear-gradient(#142f54,transparent 300px)}
+[data-theme=night] :is(.danger,.urgent){background:#482332;color:#ffb6bf}
+[data-theme=night] .red{background:#bd2e49;color:white}
+[data-theme=night] .warn{background:#493517;color:#ffe0a0}
+[data-theme=night] .orb{border-color:#7eaefa}
+[data-theme=night] .hint{background:#203859;border-color:#435c80}
+[data-theme=night] aside{background:#d6e7ff;color:#10223e}
+[data-theme=night] main[data-page=home] header{background:transparent}
+[data-theme=night] .benefits .link{border-color:var(--line)}
+[data-theme=night] .miniMap .locator{color:white}
+[data-theme=night] .tourbar{background:linear-gradient(105deg,#1a408c,#18345c)}
+#guide:not(.moving){transition:bottom .26s ease}
+#guide.onScene .orb{border-color:#fff}
+#guide.onScene .hint{border-radius:16px 16px 16px 5px}
+#guide.onScene .invite{padding-block:8px}
+@media(max-width:365px){
+ .orb svg{width:47px;height:47px}
+ .invite{font-size:13px}
+}
