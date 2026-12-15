@@ -1,12 +1,12 @@
 // The simplified home is distinct from the trip catalogue, including for guests.
 function simpleHome(){
- const booked=d.phase>0&&d.phase<5
+ const booked=d.phase>0&&d.phase<=5
  const title=d.auth?'أهلًا، '+person():'أهلًا بيك'
  const summary=booked?
    tag(status[d.phase])+'<h2>'+esc(trip().name)+'</h2><span>'+ic('calendar-days')+' '+esc(trip().date)+' · '+duration(trip())+'</span>':
    '<h2>رحلتك مع رفيق</h2><span>هنا هتلاقي تفاصيل رحلتك بعد الحجز.</span>'
  return screen('الرئيسية','<h1>'+title+'</h1><div class="simpleCard">'+summary+'</div>'+
-   (booked?btn('متابعة رحلتي','journey','btn','luggage'):'')+
+   (booked?btn(d.phase===5?'التقييم وتفاصيل الرحلة':'متابعة رحلتي','journey','btn','luggage'):'')+
    line('shield-check','الأمان والأسرة',d.phase===3?'ربط الأسرة قبل السفر':'المتابعة والمساعدة','safety')+
    line('heart','رحلاتي المحفوظة',d.fav.length?'عرض المحفوظات':'احفظ الرحلات اللي عجبتك','saved')+
    line('compass','استكشف الرحلات','البحث والمقارنة','home')+
@@ -27,7 +27,7 @@ function tourView(){
   '<div class="tourCopy"><div class="tourProgress" role="group" aria-label="صفحات الجولة">'+
   tourSlides.map(([name],i)=>'<button aria-label="'+name+'" aria-current="'+(i===slide?'step':'false')+'" data-do="tourSlide:'+i+'"></button>').join('')+
   '</div><div aria-live="polite"><h1 tabindex="-1">'+title+'</h1><p>'+copy+'</p></div></div>'+
-  '<div class="tourActions">'+(slide?round('arrow-right','tourSlide:'+(slide-1),'السابق'):'')+btn((last?'ابدأ الآن':'التالي')+ic('arrow-left'),last?'tourEnd':'tourSlide:'+(slide+1),'btn')+'</div></div>'
+  '<div class="tourActions">'+(slide?round('arrow-right','tourSlide:'+(slide-1),'السابق'):'')+btn((last?'اختار حسابك':'التالي')+ic('arrow-left'),last?'tourEnd':'tourSlide:'+(slide+1),'btn')+'</div></div>'
 }
 function changeSlide(i){
  if(page!=='intro'||i<0||i>=tourSlides.length||i===slide)return
@@ -38,7 +38,7 @@ function finishTour(){
  if(location.hash==='#welcome')history.replaceState(null,'',location.pathname+location.search)
  slide=0
  if(prev.length)return back()
- go(root(),true)
+ go('chooseRole',true)
 }
 let swipeStart
 document.addEventListener('touchstart',e=>{

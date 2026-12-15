@@ -12,17 +12,6 @@ function offerList(){
 function rules(){
  return '<div class="criteria"><h3>'+ic('clipboard-check')+' شروط قبول الرحلة</h3><small>معايير النسخة التجريبية</small><ul><li>اسم ووجهة واضحان، ومغادرة بعد اليوم.</li><li>مدة ومقاعد بأعداد صحيحة موجبة، وسعر للفرد بالجنيه أكبر من صفر.</li><li>تحديد الفندق وتصنيفه من ١ إلى ٥ نجوم والوجبات.</li><li>توضيح الخدمات والبرنامج وشروط الإلغاء والاسترداد.</li></ul><small>استيفاء البيانات يتيح الإرسال. تنشر الإدارة الرحلة بعد المراجعة.</small></div>'
 }
-function offerEditor(){
- const t=working||{}
- const inputs=draftFields.map(([l,k,type],i)=>{
- const heading={0:'١. بيانات السفر',4:'٢. السعر والسعة',6:'٣. الإقامة والخدمات',10:'٤. البرنامج والشروط'}[i]
- let attrs=type==='date'?'min="'+isoDay(1)+'"':type==='number'?(k==='price'?'min="0.01" step="0.01"':'min="1" step="1" '+(k==='stars'?'max="5"':'')):'maxlength="110"'
- return (heading?'<h3>'+heading+'</h3>':'')+(i>=9?'<label>'+l+'<textarea name="'+k+'" required rows="3" maxlength="900">'+esc(t[k])+'</textarea></label>':inp(k==='price'?l+' بالجنيه':l,k,t[k]??'',type,attrs+' required'))
- }).join('')
- return screen('إعداد رحلة',rules()+(offerIndex<0?btn('تعبئة مثال قابل للتعديل','sampleOffer','btn soft','wand-sparkles'):'')+
- '<form data-form="offerForm" class="offerForm">'+sel('الفئة','category',types.slice(1),t.category)+inputs+
- '<button class="btn" type="submit">'+(role===2?'إرسال للشركة':'إرسال لمراجعة الإدارة')+'</button><button type="submit" class="btn soft" formnovalidate value="draft">حفظ مسودة</button></form>')
-}
 function offerErrors(t){
  const errors=[]
  if(draftFields.some(([,k])=>!String(t[k]??'').trim())||!types.slice(1).includes(t.category))errors.push('أكمل كل البيانات المطلوبة.')
@@ -51,7 +40,7 @@ function offerDetail(){
  const o=offers()[offerIndex]
  if(!canRead(o))return screen('الطلب',btn('الطلبات','offers'))
  const t=o.data
- return screen('مراجعة الرحلة',tag(stages[o.stage])+'<h1 class=offerName>'+esc(t.name||'بدون اسم')+'</h1>'+
+ return screen('مراجعة الرحلة',tag(stages[o.stage])+offerProgress(o)+'<h1 class=offerName>'+esc(t.name||'بدون اسم')+'</h1>'+
  (o.reason?panel('ملاحظة المراجعة الأخيرة • '+esc(o.reason),'warn'):'')+
  line('building-2',esc(t.provider),esc(t.category))+
  line('map-pin',esc(t.city),esc(t.date)+' · '+esc(t.days)+' أيام')+
@@ -63,20 +52,20 @@ function offerDetail(){
  (role===4&&o.stage==='pending'?rules()+btn('اعتماد ونشر الرحلة','acceptOffer','btn','check'):'')+
  ((role===4&&o.stage==='pending'||role===3&&o.stage==='company')?btn('إعادة للتعديل','returnOffer','btn soft'):'')+
  (o.stage==='live'?btn('معاينة العرض','previewOffer','btn soft'):'')+
- btn('تبديل الحساب','roles','btn soft','repeat-2'))
+ btn('طلبات النشر','offers','btn soft','files'))
 }
 function offerAction(a,i){
  const o=offers()[offerIndex]
  switch(a){
- case 'addOffer':if(role!==2&&role!==3)return;offerIndex=-1;working={};return go('offerEditor')
- case 'sampleOffer':working={...sampleOffer(),name:'عمرة الربيع',date:isoDay(60)};return render()
+ case 'addOffer':if(role!==2&&role!==3)return;offerIndex=-1;offerStep=0;working={};return go('offerEditor')
+ case 'sampleOffer':working={...sampleOffer(),name:'عمرة الربيع '+(offers().length+1),date:isoDay(60)};return render()
  case 'offer':if(!canRead(offers()[i]))return;offerIndex=i;return go('offerDetail')
- case 'previewOffer':if(o?.stage==='live')return sheet('العرض المنشور',draftSummary(d.trips[o.liveIndex])+btn('عرض كمسافر','asTraveler:'+o.liveIndex));return
- case 'asTraveler':switchRole(0);pick=i;return go('detail')
- case 'reviseOffer':if(!canEdit(o))return;working={...o.data};return go('offerEditor')
+ case 'previewOffer':if(o?.stage==='live')return sheet('العرض المنشور',draftSummary(d.trips[o.liveIndex])+btn('تم','close'));return
+
+ case 'reviseOffer':if(!canEdit(o))return;offerStep=0;working={...o.data};return go('offerEditor')
  case 'passOffer':if(role!==3||o.stage!=='company')return
  if(offerErrors(o.data).length)return warn('راجع بيانات الرحلة والتاريخ.')
- o.stage='pending';notify('مراجعة رحلة '+o.data.name,[4],'offer:'+offerIndex);return rerender('تم رفع الطلب للإدارة')
+ o.stage='pending';notify('مراجعة رحلة '+o.data.name,[4],'offer:'+offerIndex);scrollTo(0,0);return rerender('تم رفع الطلب للإدارة')
  case 'returnOffer':return sheet('سبب الإعادة',form('returnOffer',inp('التعديلات المطلوبة','reason','','text','required maxlength=400'),'إرسال الملاحظات'))
  case 'acceptOffer':return confirmAction('نشر الرحلة؟','هتظهر الرحلة لجميع المسافرين في النسخة التجريبية.','publishOffer','اعتماد ونشر')
  case 'publishOffer':
@@ -88,7 +77,7 @@ function offerAction(a,i){
  o.stage='live';delete o.reason
  notify('تم نشر '+o.data.name,[0],'trip:'+o.liveIndex)
  notify('اعتماد ونشر '+o.data.name,o.source===2?[2,3]:[3],'offer:'+offerIndex)
- return rerender('الرحلة متاحة الآن للمسافرين')
+ scrollTo(0,0);return rerender('الرحلة متاحة الآن للمسافرين')
  case 'editListing':
  if(role!==3||!d.trips[i]||d.trips[i].lock)return
  const t=d.trips[i]
@@ -102,5 +91,5 @@ function returnForChanges(reason){
  if(!o||!(role===4&&o.stage==='pending'||role===3&&o.stage==='company'))return
  o.stage='returned';o.reason=reason.trim()
  notify('مطلوب تعديل '+o.data.name,[...new Set([3,o.source])],'offer:'+offerIndex)
- return rerender('تم إرسال الملاحظات')
+ scrollTo(0,0);return rerender('تم إرسال الملاحظات')
 }

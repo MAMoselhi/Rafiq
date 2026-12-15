@@ -8,7 +8,7 @@ function contactFor(id=role){
   }
 }
 const familyName=()=>esc(contactFor(1).person)
-function accountPage(){
+function contactEditor(){
   if(!role&&!d.auth)return screen('حسابي',empty('user-round','بياناتي الشخصية','سجّل الدخول لعرض بياناتك وتعديلها.',btn('تسجيل الدخول','signin')))
   const {person,phone,mail}=contactFor()
   const initials=person.trim().split(/\s+/).slice(0,2).map(s=>Array.from(s)[0]).join(' ')
@@ -16,27 +16,14 @@ function accountPage(){
     return '<label>'+label+'<span class="contactField">'+ic(icon)+
       '<input required name="'+name+'" type="'+type+'" value="'+esc(value)+'" '+attrs+'></span></label>'
   }
-  return screen('حسابي',
+  return screen('تعديل البيانات',
     '<div class="contactHeading"><span aria-hidden="true">'+esc(initials)+'</span><h1 dir="auto">'+esc(person)+'</h1></div>'+
     '<form data-form="contact" class="contactForm" novalidate>'+
     field('الاسم بالكامل','user-round','person','text',person,'autocomplete="name" maxlength="70" dir="auto"')+
     field('البريد الإلكتروني','mail','mail','email',mail,'autocomplete="email" maxlength="254" dir="ltr" spellcheck="false"')+
     field('رقم الموبايل','phone','phone','tel',phone,'autocomplete="tel" maxlength="24" dir="ltr"')+
-    '<div class="passwordLine"><div>'+ic('lock-keyhole')+'كلمة المرور</div>'+btn('تغيير','changePassword','link')+'</div>'+
+    (!role?field('العمر','calendar-days','age','text',d.age,'maxlength="3" inputmode="numeric"'):'')+
     '<p class="contactError" role="alert"></p><button class="btn" disabled>حفظ التغييرات</button></form>')
-}
-function appSettings(){
-  return screen('الإعدادات',
-    line('repeat-2','تبديل الحساب','','roles')+
-    (!role?line('accessibility','الواجهة المبسطة',d.simple?'مفعّلة · اضغط للعرض العادي':'تكبير الخط والأزرار','simple'):'')+
-    preferences()+
-    (!role?'<h2>رحلاتي</h2>'+line('heart','الرحلات المحفوظة',d.fav.length+' رحلات','saved')+
-      line('history','سجل الرحلات',status[d.phase],'history')+
-      (active()?line('wifi','الموقع والاتصال',signals[d.signal],'signals'):''):'')+
-    '<h2>المساعدة</h2>'+
-    (!role?line('book-open','دليل الأمان','','academy'):'')+
-    line('presentation','جولة البداية','','intro')+line('info','عن رفيق','','about')+
-    (!role&&d.auth?link('تسجيل الخروج','logout'):''))
 }
 function localDigits(value){
   return value.replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)&15))
@@ -61,7 +48,11 @@ function storeContact(form,f){
   if(form.elements.mail.validity.typeMismatch||!/^\S+@[^@\s]+\.[^@\s.]+$/.test(mail))return fail('mail','راجع عنوان البريد الإلكتروني.')
   if(!/^\+?\d{8,15}$/.test(phone))return fail('phone','اكتب رقم موبايل صحيح من ٨ إلى ١٥ رقم.')
   const data={person,mail,phone}
-  if(role===0)Object.assign(d,data)
+  if(role===0){
+    const age=Number(localDigits(f.age.trim()))
+    if(!Number.isInteger(age)||age<1||age>120)return fail('age','راجع العمر. اكتب عدد السنين بالأرقام.')
+    Object.assign(d,data,{age})
+  }
   else {
     if(role===2){
       const old=contactFor(2).person
@@ -73,7 +64,7 @@ function storeContact(form,f){
     d.contacts[role]=data
   }
   if(!save())return contactError(form,'تعذر حفظ البيانات بشكل دائم. راجع مساحة التخزين وإعدادات المتصفح.')
-  render()
+  back()
   toast('تم حفظ بياناتك')
 }
 

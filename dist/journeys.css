@@ -1,0 +1,92 @@
+.choosePath{padding:calc(24px + env(safe-area-inset-top)) 20px 30px;min-height:100dvh;background:linear-gradient(155deg,var(--m),transparent 45%)}
+.choosePath .logo{width:max-content;margin-bottom:28px;color:var(--p)}
+.choosePath h1{margin-bottom:6px}
+.choosePath p{font-size:max(1rem,1em);margin-bottom:22px}
+.choosePath>small{margin-top:18px;text-align:center;font-size:.9em}
+.pathChoice,.pathTitle,.focusTask>small,.profileHero,.editProfile,.shortcut,.dataRow,.signout,.attendRow,.markAttendance,.moreGroup summary{display:flex;align-items:center;gap:12px}
+.pathChoice{width:100%;text-align:right;padding:14px 12px;margin:10px 0;border-radius:18px;background:var(--card,white);border:1px solid var(--line)}
+.pathChoice b{font-size:max(1rem,1em)}
+.pathChoice small,.pathTitle small,.profileHero small,.markAttendance small{font-size:max(.875rem,.9em)}
+.pathChoice>svg,.moreGroup summary svg{width:18px;color:var(--g)}
+.currentChoice,.currentChoice>svg{border-color:var(--p);color:var(--p)}
+.pathChoice:nth-of-type(2) .box,.pathChoice:nth-of-type(5) .box{background:#daf6ee;color:#076750}
+.pathChoice:nth-of-type(3) .box{background:#ffeed6;color:#86470b}
+dialog .pathChoice{padding-block:9px}
+.profileHero{padding:18px 15px;background:linear-gradient(110deg,var(--m),color-mix(in srgb,var(--m) 52%,var(--base,white)));border-radius:22px;margin:6px 0 14px}
+.profileHero>span{display:grid;place-items:center;flex:none;border-radius:50%;width:58px;aspect-ratio:1;background:linear-gradient(135deg,#3274e9,#143d9c);color:#fff;font-size:1.3em;font-weight:bold}
+.profileHero h1{font-size:1.3em;margin:0;overflow-wrap:anywhere}
+.editProfile,.shortcut,.signout{color:var(--p);justify-content:center;gap:7px;min-height:44px;font-weight:600}
+.editProfile{padding-inline:12px;background:var(--base,white);border-radius:14px}
+.editProfile svg{width:16px}
+.profileBody>h2{margin:20px 0 4px;font-size:1.12em}
+.profileData,.tripControl{border:1px solid var(--line);padding:2px 15px;border-radius:19px}
+.dataRow{padding:9px 0;min-height:49px;color:var(--g);flex-wrap:wrap;gap:6px 9px}
+.dataRow+.dataRow{border-top:1px solid var(--line)}
+.dataRow>svg{width:18px}
+.dataRow b,.dataRow button{margin-inline-start:auto;overflow-wrap:anywhere}
+.dataRow b{color:var(--ink,#102442);font-weight:500;max-width:100%;margin-inline-start:0;margin-right:auto}
+[data-theme=night] .dataRow b{color:#eff5ff}
+.dataRow:has(button){padding:1px 0}
+.dataRow .link{font-size:1em;min-width:48px}
+.profileBody .line{padding:12px 0}
+.profileLinks{display:flex;gap:10px;margin:10px 0}
+.shortcut{flex:1;min-height:52px;border-radius:15px;background:var(--m)}
+.signout{margin:18px auto;color:var(--r)}
+.pathTitle{margin:5px 0 14px}
+.pathTitle>svg{width:44px;height:44px;padding:10px;background:var(--m);color:var(--p);border-radius:15px}
+.focusTask{margin:8px 0 16px}
+.focusTask>small{gap:7px}
+.focusTask>small svg{width:19px}
+.focusTask p{color:#e8f3ff}
+.focusTask .opsAction{background:#fff;color:#143f9c}
+.pathAlert .line{padding-block:10px}
+.moreGroup{border-bottom:1px solid var(--line)}
+.moreGroup summary{min-height:64px;justify-content:space-between;cursor:pointer;font-weight:600;list-style:none}
+.moreGroup summary::-webkit-details-marker{display:none}
+.moreGroup[open]>summary svg{transform:rotate(180deg)}
+.moreGroup[open]{padding-bottom:12px}
+.moreGroup .line:last-of-type{border:0}
+.tripControl{padding:16px;margin:14px 0 6px}
+.tripControl h2{margin:6px 0}
+.tripControl .btn:last-child{margin-bottom:0}
+.attendRow{border-bottom:1px solid var(--line);justify-content:space-between}
+.markAttendance{flex:1;min-height:68px;text-align:right;overflow-wrap:anywhere}
+.markAttendance svg{color:var(--g)}
+.markAttendance.present svg{color:var(--p)}
+main[data-page=journey] .boarding{margin-top:0}
+main[data-page=journey] .emergency{margin-block:8px}
+main[data-page=journey] .emergency button{margin-block:6px}
+main[data-page=editContact] .contactHeading{margin-bottom:16px}
+main[data-page=editContact] .contactHeading span{width:60px;height:60px}
+main[data-page=editContact] .contactHeading h1{display:none}
+main[data-page=account] header strong{font-size:1.18em}
+@media(max-width:370px){
+ .profileHero{gap:9px;padding:14px 10px}
+ .profileHero>span{width:45px}
+ .editProfile{padding-inline:8px}
+ .editProfile svg{display:none}
+ .shortcut{font-size:.92em}
+ .pathChoice{gap:9px}
+}
+.big .profileHero{flex-wrap:wrap}
+.big .profileHero .grow{min-width:100px}
+.big .profileLinks{flex-wrap:wrap}
+.big .shortcut{min-width:155px}
+.stepRail>div{display:flex;gap:6px;margin:2px 0 14px}
+.stepRail i{height:5px;flex:1;background:var(--line);border-radius:8px}
+.stepRail i.passed{background:var(--p)}
+.stepRail small{font-size:.94em;color:var(--p);font-weight:600}
+.stepRail h2{margin:4px 0 12px}
+.offerForm>.pair{margin:0}
+main[data-page=offerEditor] .moreGroup summary{min-height:48px}
+main[data-page=offerEditor] label{margin-top:9px}
+main[data-page=offerEditor] input,main[data-page=offerEditor] select{font-size:max(16px,1em)}
+main[data-page=account] .profileBody .dataRow b{margin-left:0;margin-right:auto}
+.profileHero>span{font-size:18px;line-height:1;white-space:nowrap}
+.big .profileHero>span{width:58px}
+@media(max-width:370px){.profileHero>span{font-size:16px}}
+main[data-page=offerEditor] .link{display:flex;align-items:center;gap:6px}
+.switchProfile{display:flex;align-items:center;justify-content:center;gap:7px;padding:7px 12px;min-height:42px;border-radius:25px;color:var(--p);background:var(--m);font-size:max(.875rem,.9em)}
+.switchProfile svg{width:17px}
+.big .switchProfile{font-size:16px}
+@media(max-width:360px){main[data-page=account] header{padding-inline:14px}.switchProfile{padding-inline:8px}.big .switchProfile{font-size:14px}}

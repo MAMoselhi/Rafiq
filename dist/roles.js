@@ -50,11 +50,7 @@ function useDemo(){
  d=saved||buildDemo(simple)
  if(!saved){d.offers=[{data:sampleOffer(),stage:'pending',source:3}];save()}
 }
-function openProfiles(){
- const copy=['الحجز والبرنامج والمحفوظات','الموقع وتأكيد الدواء','الحضور والتجمعات والبلاغات','الحجوزات وإضافة الرحلات','اعتماد الرحلات والتراخيص']
- sheet('تبديل الحساب','<p>بيانات تجريبية مترابطة على الجهاز ده.</p>'+roles.map((r,j)=>line(['user','users','headset','building-2','shield-check'][j],r+' · '+(j===0?person():j===3?esc(agency()):esc(contactFor(j).person)),copy[j],'switch:'+j)).join('')+
- btn(inDemo()?'العودة لتجربة الحجز المنفصلة':'فتح الرحلة التجريبية بالأدوار الخمسة','workspace','btn soft','repeat-2'))
-}
+function openProfiles(){return chooseRole(false)}
 function swapWorkspace(){
  if(inDemo()){
   key='safar.v5';try{d=JSON.parse(localStorage.getItem(key))||initial()}catch{d=initial()}
@@ -62,33 +58,10 @@ function swapWorkspace(){
  }else{useDemo();writePref('workspace','demo')}
  chatSessions.forEach(s=>clearTimeout(s.timer));chatSessions.clear()
  q='';cat=sort=limit=pick=0;role=0;ret='';history.replaceState(null,'',location.pathname+location.search)
- go(d.phase&&!d.simple?'journey':root(),true)
-}
-const roleBadge=()=>'<button class="roleBadge" data-do="roles">'+ic('repeat-2')+('تبديل الحساب')+'</button>'
-function identity(title,desc,icon){
- return '<div class="identity"><span>'+ic(icon)+'</span><div class=grow><small>'+title+(inDemo()?' · تجريبي':'')+'</small><b>'+desc+'</b></div>'+roleBadge()+'</div>'
+ rememberRole();go(startPage(),true)
 }
 const miniStat=(icon,val,label,action)=>btn('<span>'+ic(icon)+'</span><strong>'+val+'</strong><small>'+label+'</small>',action,'miniStat')
 const metrics=(...items)=>'<div class="metrics">'+items.join('')+'</div>'
-function familyHome(){
- return screen('أسرتي',identity('حساب الأسرة',esc(contactFor(1).person),'users')+
- '<div class="relativeCard"><div class=pair><span class="initials">'+person().slice(0,1)+'</span><div class=grow><h2>'+person()+'</h2>'+esc(trip().name)+'</div>'+tag(signals[d.signal])+'</div>'+
- '<button class="familyMap" data-do="map">'+ic('map-pin')+'<b>عرض الموقع</b></button><small>'+locationText()+'</small></div>'+
- stateLink()+medLine()+meeting()+line('heart-pulse',esc(d.condition||'الملف الصحي'),d.deleg?'مفوّض بتأكيد الدواء':'متابعة فقط','med')+
- line('bell','تنبيهات الأسرة',events().length+' إشعارات','notes')+btn('طلب تدخل المشرف','familyHelp','btn soft','hand-heart')+call())
-}
-function supervisorHome(){
- const roster=rosterForLead(),open=d.reports.filter(x=>!x.familyOnly&&x.stage<3)
- return screen('مجموعتي',identity('مشرف المجموعة '+esc(d.group),esc(contactFor(2).person),'headset')+
- '<div class="opsCard"><small>'+esc(trip().name)+' · '+esc(agency())+'</small><h2>'+esc(d.meet)+' · '+esc(d.hour)+'</h2>'+
- pair('<b>حضور التجمع</b>',d.att.length+' من '+roster.length)+'<progress value="'+d.att.length+'" max="'+roster.length+'"></progress>'+btn('تسجيل الحضور','attendance','opsAction','user-check')+'</div>'+
- metrics(miniStat('users',roster.length,'المسافرون','attendance'),miniStat('clock',roster.length-d.att.length,'لم يحضروا','attendance'),miniStat('flag',open.length,'بلاغات مفتوحة','reports'))+
- '<h2 class=opsHeading>متابعة المجموعة</h2>'+(d.request?line('message-circle','طلب '+esc(d.request),person(),'request'):'')+
- line('map-pin','تنظيم التجمع',esc(d.meet)+' · '+d.radius+' متر','organize')+line('heart-pulse','متابعة '+person(),medStatus(),'travelerInfo')+
- line('notebook-pen','اقتراح رحلة للشركة','إعداد مسودة ومتابعة المراجعة','offers')+
- line('user-check','اعتماد المشرف',d.approved?'تم الاعتماد':'طلب حساب مشرف جديد','staffSignup')+
- btn(d.finish?'تم تأكيد العودة':'تأكيد عودة المجموعة','finishCheck','btn soft'))
-}
 function orders(){
  const list=(d.orders||[]).map((o,i)=>({...o,action:'order:'+i}))
  if(d.phase)list.unshift({name:d.person,tripIndex:d.book,count:d.people,paid:d.paid,sum:total(),state:status[d.phase],code:'SC-2048',day:d.orderDay||isoDay(),action:'primaryOrder'})
@@ -113,40 +86,15 @@ function paymentChart(){
  return '<div class="opsCard sales"><small>المدفوع على حجوزات آخر ٧ أيام</small><h2>'+money(points.reduce((s,p)=>s+p.sum,0))+'</h2><div class="salesChart">'+points.map(({day,sum})=>'<button data-do="bar:'+day+'" aria-label="'+day+' · '+money(sum)+'"><i style="height:'+Math.max(3,Math.round(sum/max*62))+'px"></i>'+day.slice(-2)+'</button>').join('')+'</div></div>'
 }
 let orderFilter=0
-function companyHome(){
- const pending=offers().filter(o=>o.stage==='company').length,open=d.reports.filter(r=>r.stage<3&&r.escalated).length
- return screen('لوحة الشركة',identity('شركة السياحة',esc(agency()),'building-2')+paymentChart()+
- metrics(miniStat('ticket',orders().length,'الحجوزات','bookings'),miniStat('plane',d.trips.filter(t=>agency(t)===agency()).length,'رحلات منشورة','publish'),miniStat('siren',open,'تصعيد مفتوح','reports'))+
- btn('إضافة رحلة جديدة','addOffer','btn','plus')+
- pair('<h2 class=opsHeading>إدارة الرحلات</h2>',link('كل الطلبات','offers'))+
- line('files','طلبات النشر',pending+' من المشرفين · '+offers().filter(o=>o.stage==='pending').length+' لدى الإدارة','offers')+
- line('users','التوزيع والجاهزية',lead()+(d.staffName&&!d.approved?' · طلب اعتماد جديد':''),'assignments')+
- line('chart-no-axes-combined','الأداء والتقييمات','الاستجابة للبلاغات وآراء المسافرين','performance')+
- line('badge-check','التراخيص',d.license?esc(d.license.firm)+(d.licenses?' · معتمدة':' · للمراجعة'):'تقديم طلب','license')+
- (d.phase?line('luggage',esc(trip().name),status[d.phase],'bookings'):'')+
- (d.phase===3?btn('بدء الرحلة','start'):active()?btn('تحديث البرنامج','update','btn soft')+btn('إنهاء الرحلة','end','btn danger'):''))
-}
-function adminHome(){
- const waiting=offers().filter(o=>o.stage==='pending'),complaints=d.complaints.filter(o=>!o.result).length
- return screen('إدارة المنصة',identity('مسؤولة المنصة',esc(contactFor(4).person),'shield-check')+
- '<div class="opsCard"><small>مركز المراجعة</small><h2>'+(waiting.length+complaints+Number(!!d.license&&!d.licenses))+' طلبات مفتوحة</h2>'+
- btn('مراجعة طلبات النشر','offers','opsAction','clipboard-check')+'</div>'+
- metrics(miniStat('plane',waiting.length,'بانتظار القبول','offers'),miniStat('messages-square',complaints,'شكاوى مفتوحة','complaints'),miniStat('building-2',new Set(agencies).size+Number(!!d.licenses),'شركات معتمدة','firms'))+
- '<h2 class=opsHeading>قائمة المراجعة</h2>'+
- waiting.slice(0,2).map(o=>line('ticket',esc(o.data.name),esc(o.data.provider)+' · '+money(o.data.price),'offer:'+offers().indexOf(o))).join('')+
- line('badge-check','الشركات والتراخيص',d.license&&!d.licenses?esc(d.license.firm)+' · طلب جديد':'مراجعة الشركات المعتمدة','firms')+
- line('plane','مراقبة الرحلات',d.trips.length+' رحلات منشورة','monitor')+line('flag','المخالفات',d.open?'الحجوزات متاحة':'حجوزات الشركة موقوفة','violation')+
- line('wallet','إجمالي التحصيل',money(paidAll()),'finance'))
-}
 function deskScreens(){
  switch(page){
  case 'offerEditor':return offerEditor()
  case 'offerDetail':return offerDetail()
  case 'offers':return offerList()
- case 'family':if(linked())return familyHome();break
- case 'group':if(active())return supervisorHome();break
- case 'company':return companyHome()
- case 'admin':return adminHome()
+
+
+
+
  case 'bookings':if(d.orders)return ordersView();break
  case 'publish':return screen('رحلات الشركة',btn('إضافة رحلة جديدة','addOffer','btn','plus')+line('files','طلبات النشر','المسودات وملاحظات الإدارة','offers')+
  d.trips.map((t,i)=>agency(t)!==agency()?'':line('plane',esc(t.name),esc(t.date)+' · '+money(t.price)+(t.lock?' · مقفل بعد الحجز':' · تعديل'),t.lock?'auditListing:'+i:'editListing:'+i)).join(''))
@@ -184,6 +132,9 @@ function deskAction(a,v,i){
 // Direct links can also be opened from a tab already showing the app.
 window.addEventListener('hashchange',()=>{
  const index=routes.indexOf(location.hash.slice(1))
+ if(location.hash==='#start'){if(!inDemo())useDemo();role=0;return go('chooseRole',true)}
+ if(location.hash==='#welcome'){slide=0;return go('intro',true)}
+ if(location.hash==='#account'){return go('account',true)}
  if(index<0)return
  if(!inDemo())useDemo()
  switchRole(index)
