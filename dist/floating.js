@@ -52,7 +52,7 @@ function placeGuide(){
  context=next
  if(changed){hideTip();clearTimeout(scrollTimer)}
  guide.hidden=!main.querySelector('nav')&&!['detail','hotel','saved','compare','academy','timeline'].includes(page)
- if(['chat','exercise','map','sos','help','qr'].includes(page))guide.hidden=true
+ if(['chat','exercise','map','sos','help','qr','account','settings'].includes(page))guide.hidden=true
  sizeWatch.disconnect()
  if(guide.hidden)return
  const bar=main.querySelector('nav,.dock')

@@ -52,7 +52,7 @@ function useDemo(){
 }
 function openProfiles(){
  const copy=['الحجز والبرنامج والمحفوظات','الموقع وتأكيد الدواء','الحضور والتجمعات والبلاغات','الحجوزات وإضافة الرحلات','اعتماد الرحلات والتراخيص']
- sheet('تبديل الحساب','<p>بيانات تجريبية مترابطة على الجهاز ده.</p>'+roles.map((r,j)=>line(['user','users','headset','building-2','shield-check'][j],r+' · '+(j===0?person():j===3?esc(agency()):j===2?lead():names[j]),copy[j],'switch:'+j)).join('')+
+ sheet('تبديل الحساب','<p>بيانات تجريبية مترابطة على الجهاز ده.</p>'+roles.map((r,j)=>line(['user','users','headset','building-2','shield-check'][j],r+' · '+(j===0?person():j===3?esc(agency()):esc(contactFor(j).person)),copy[j],'switch:'+j)).join('')+
  btn(inDemo()?'العودة لتجربة الحجز المنفصلة':'فتح الرحلة التجريبية بالأدوار الخمسة','workspace','btn soft','repeat-2'))
 }
 function swapWorkspace(){
@@ -71,7 +71,7 @@ function identity(title,desc,icon){
 const miniStat=(icon,val,label,action)=>btn('<span>'+ic(icon)+'</span><strong>'+val+'</strong><small>'+label+'</small>',action,'miniStat')
 const metrics=(...items)=>'<div class="metrics">'+items.join('')+'</div>'
 function familyHome(){
- return screen('أسرتي',identity('حساب الأسرة',names[1],'users')+
+ return screen('أسرتي',identity('حساب الأسرة',esc(contactFor(1).person),'users')+
  '<div class="relativeCard"><div class=pair><span class="initials">'+person().slice(0,1)+'</span><div class=grow><h2>'+person()+'</h2>'+esc(trip().name)+'</div>'+tag(signals[d.signal])+'</div>'+
  '<button class="familyMap" data-do="map">'+ic('map-pin')+'<b>عرض الموقع</b></button><small>'+locationText()+'</small></div>'+
  stateLink()+medLine()+meeting()+line('heart-pulse',esc(d.condition||'الملف الصحي'),d.deleg?'مفوّض بتأكيد الدواء':'متابعة فقط','med')+
@@ -79,7 +79,7 @@ function familyHome(){
 }
 function supervisorHome(){
  const roster=rosterForLead(),open=d.reports.filter(x=>!x.familyOnly&&x.stage<3)
- return screen('مجموعتي',identity('مشرف المجموعة '+esc(d.group),lead(),'headset')+
+ return screen('مجموعتي',identity('مشرف المجموعة '+esc(d.group),esc(contactFor(2).person),'headset')+
  '<div class="opsCard"><small>'+esc(trip().name)+' · '+esc(agency())+'</small><h2>'+esc(d.meet)+' · '+esc(d.hour)+'</h2>'+
  pair('<b>حضور التجمع</b>',d.att.length+' من '+roster.length)+'<progress value="'+d.att.length+'" max="'+roster.length+'"></progress>'+btn('تسجيل الحضور','attendance','opsAction','user-check')+'</div>'+
  metrics(miniStat('users',roster.length,'المسافرون','attendance'),miniStat('clock',roster.length-d.att.length,'لم يحضروا','attendance'),miniStat('flag',open.length,'بلاغات مفتوحة','reports'))+
@@ -128,7 +128,7 @@ function companyHome(){
 }
 function adminHome(){
  const waiting=offers().filter(o=>o.stage==='pending'),complaints=d.complaints.filter(o=>!o.result).length
- return screen('إدارة المنصة',identity('مسؤولة المنصة',names[4],'shield-check')+
+ return screen('إدارة المنصة',identity('مسؤولة المنصة',esc(contactFor(4).person),'shield-check')+
  '<div class="opsCard"><small>مركز المراجعة</small><h2>'+(waiting.length+complaints+Number(!!d.license&&!d.licenses))+' طلبات مفتوحة</h2>'+
  btn('مراجعة طلبات النشر','offers','opsAction','clipboard-check')+'</div>'+
  metrics(miniStat('plane',waiting.length,'بانتظار القبول','offers'),miniStat('messages-square',complaints,'شكاوى مفتوحة','complaints'),miniStat('building-2',new Set(agencies).size+Number(!!d.licenses),'شركات معتمدة','firms'))+

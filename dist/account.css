@@ -1,0 +1,33 @@
+main[data-page=account] header strong{font-size:1.3em}
+main[data-page=account] section{padding-top:0}
+.contactHeading{text-align:center;margin:6px auto 22px}
+.contactHeading span{display:grid;place-items:center;margin:auto;width:78px;height:78px;background:var(--m);color:var(--p);border-radius:50%;font-size:1.75em;font-weight:700}
+.contactHeading h1{margin:10px 0 0;font-size:1.35em;overflow-wrap:anywhere}
+.contactForm{font-size:max(1rem,1em)}
+.contactForm label,.passwordLine{font-size:.94em;font-weight:600}
+.contactForm label{margin:0 0 17px}
+.contactField,.passwordField{position:relative;display:block}
+.contactField>svg,.passwordLine svg{width:20px;height:20px;color:var(--g)}
+.contactField>svg{position:absolute;top:50%;right:15px;transform:translateY(-50%);pointer-events:none}
+.contactForm input{font-size:max(1rem,1em);margin:0;border:1px solid var(--line);border-radius:14px;min-height:54px;padding:12px 46px 12px 14px;text-align:right}
+.contactField{margin-top:5px}
+.contactForm input:focus{outline:2px solid var(--p);outline-offset:-1px}
+.contactForm input[aria-invalid]{outline:2px solid var(--r)}
+.passwordLine,.passwordLine div{display:flex;align-items:center;gap:11px}
+.passwordLine{border-top:1px solid var(--line);padding:10px 0 0;justify-content:space-between}
+.passwordLine .link{font-size:1em;padding:0 10px;background:var(--m);border-radius:12px;min-width:72px}
+.contactForm .btn{margin-top:22px}
+.contactForm .btn:disabled{background:var(--m);color:var(--g);opacity:1}
+.contactForm .contactError{color:var(--r);font-size:.92em}
+.contactError:empty{display:none}
+.contactForm[data-form=password] label{margin:14px 0 5px}
+.passwordField input{padding:10px 12px 10px 50px}
+.passwordField button{position:absolute;left:3px;top:50%;transform:translateY(-50%);width:46px;height:46px;color:var(--g)}
+main[data-page=settings] h2{font-size:1.12em;margin-top:22px;color:var(--p)}
+@media(max-height:740px){
+  .contactHeading{margin:0 auto 14px}
+  .contactHeading span{width:60px;height:60px;font-size:1.4em}
+  .contactHeading h1{margin-top:5px}
+  .contactForm label{margin-bottom:12px}
+  .contactForm .btn{margin-top:14px}
+}
